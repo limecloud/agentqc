@@ -176,6 +176,28 @@ Common anti-patterns:
 - no console/network log;
 - letting live websites create non-deterministic pass/fail without fixture or waiver.
 
+### Worked example: did the draft save?
+
+Open a synthetic draft at revision 7, click **Save draft**, and hold the write
+response until the optimistic **Saved** label appears. Run the case twice and
+capture the label before releasing either response. The pending frame is the
+same in both runs.
+
+| Write response | Final visible state | Independent readback |
+| --- | --- | --- |
+| HTTP 201 | Saved as revision 8 | Revision 8 |
+| HTTP 409 | Conflict. Draft was not saved. | Revision 7 |
+
+For each run, keep the click trace or action log, the pending and final frames,
+the write result and a fresh read of the draft. The conflict case passes when
+the page clearly reports the failure and the stored revision stays unchanged.
+Close the fixture tab and record any borrowed browser's cleanup separately.
+
+The fixture can run in local Chrome or in a dedicated [virtual browser](https://cloudbrowser.tv/virtual-browser).
+Keep the same viewport and response fixture when switching environments so the
+reviewer can compare the evidence. These synthetic responses test the UI
+contract. A production write still needs evidence from the real service.
+
 ## Channel and mobile UI playbook
 
 Use channel UI tests when users interact through mobile apps, QR login, chat apps, webhook surfaces, or provider-managed UI.

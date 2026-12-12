@@ -176,6 +176,25 @@ Agent QC 把所有用户可见、操作者可见的界面都视为一等质量�
 - 没有 console/network log；
 - 让 live website 造成不可复现 pass/fail，却没有 fixture 或 waiver。
 
+### 示例：草稿真的保存了吗？
+
+打开一份版本号为 7 的合成草稿，点击 **Save draft**，暂缓返回写入响应，
+直到界面提前显示 **Saved**。分别运行下面两例，在返回响应之前截图。
+两次截图会显示相同的保存提示。
+
+| 写入响应 | 最终可见状态 | 独立读回 |
+| --- | --- | --- |
+| HTTP 201 | 已保存为版本 8 | 版本 8 |
+| HTTP 409 | 发生冲突，草稿未保存 | 版本 7 |
+
+每次运行都保留点击轨迹或操作日志、响应前后的画面、写入结果和重新读取
+草稿的结果。冲突用例通过的条件是界面明确显示失败，且读回的版本号保持
+不变。关闭测试标签页，并单独记录借用浏览器的清理结果。
+
+可以在本地 Chrome 或专用的[虚拟浏览器](https://cloudbrowser.tv/virtual-browser)中运行。
+切换环境时保持视口和响应夹具一致，便于审阅者对比。合成响应验证的是界面
+行为，生产写入仍需真实服务提供证据。
+
 ## Channel 与 mobile UI playbook
 
 用户通过 mobile app、QR login、chat app、webhook surface 或 provider-managed UI 交互时，使用 channel UI 测试。
